@@ -17,7 +17,8 @@ class CafeReviewCard extends HTMLElement {
           border-radius: 12px;
           box-shadow: 0 8px 20px var(--shadow-color, rgba(0, 0, 0, 0.1));
           padding: 20px;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+          color: var(--text-color, #333);
         }
         .review-card:hover {
             transform: translateY(-5px);
@@ -55,6 +56,25 @@ customElements.define('cafe-review-card', CafeReviewCard);
 document.addEventListener('DOMContentLoaded', () => {
   const reviewForm = document.getElementById('review-form');
   const reviewsContainer = document.getElementById('reviews-container');
+  const themeToggle = document.getElementById('theme-toggle');
+
+  // Theme Logic
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  themeToggle.textContent = currentTheme === 'light' ? 'Dark Mode' : 'Light Mode';
+
+  themeToggle.addEventListener('click', () => {
+    let theme = document.documentElement.getAttribute('data-theme');
+    if (theme === 'light') {
+      theme = 'dark';
+      themeToggle.textContent = 'Light Mode';
+    } else {
+      theme = 'light';
+      themeToggle.textContent = 'Dark Mode';
+    }
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  });
 
   const getReviews = () => {
     return JSON.parse(localStorage.getItem('cafeReviews')) || [];
